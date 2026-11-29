@@ -1,2 +1,0 @@
-# EDD_ListaEnlazada_KarolNicoleAlvarezOrtega
-Listas enlazadas

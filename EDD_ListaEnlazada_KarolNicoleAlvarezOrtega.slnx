@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ListaEnalzada.Logica/ListaEnlazada.Logica.csproj" />
+  <Project Path="ListaEnlazada.UI.Logica/ListaEnlazada.UI.Logica.csproj" />
+</Solution>
