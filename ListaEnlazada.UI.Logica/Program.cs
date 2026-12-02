@@ -125,6 +125,13 @@ namespace ListaEnlazada.UI.Logica
                 }
             }
             while (opcion != "15");
+            var listaPrueba = new MiListaEnlazada();
+            int[] valoresPrueba = { 1, 2, 3, 4, 5, 6, 7, 8, 11, 16, 19, 20 };
+            foreach (var v in valoresPrueba)
+            {
+                listaPrueba.Agregar(v);
+            }
+            Console.ReadKey();
         }
     }
 }
