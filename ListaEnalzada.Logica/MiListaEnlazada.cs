@@ -254,7 +254,7 @@ namespace ListaEnlazada.Logica
             return resultado;
         }
 
-        //metodo para obtener una lista con los numero primos de la lista enlazada
+        //metodo para obtener una lista con los numeros primos de la lista enlazada
         public List<int> ObtenerPrimos()
         {
             var resultado = new List<int>();
@@ -266,6 +266,64 @@ namespace ListaEnlazada.Logica
                 actual = actual.Siguiente;
             }
             return resultado;
+        }
+        // metodo de busqueda secuencial 
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return indice;
+                }
+                actual = actual.Siguiente;
+                indice++;
+            }
+            return -1;
+        }
+
+        // metodo de busqueda mejorada
+        public int BusquedaMejorada(int valor)
+        {
+            if (EstaVacia)
+            {
+                return -1;
+            }
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        // metodo para buscar todas las posiciones 
+        public List<int> BuscarTodos(int valor)
+        {
+            List<int> posiciones = new List<int>();
+            Nodo actual = _inicio;
+            int indice = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Add(indice);
+                }
+                actual = actual.Siguiente;
+                indice++;
+            }
+            return posiciones;
         }
     }
     }
