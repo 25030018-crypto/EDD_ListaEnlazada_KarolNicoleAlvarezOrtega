@@ -325,6 +325,96 @@ namespace ListaEnlazada.Logica
             }
             return posiciones;
         }
+            // metodo de ordenamiento burbuja en la lista enlazada
+        public void OrdenamientoBurbuja()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+
+            bool huboIntercambio;
+            do
+            {
+                huboIntercambio = false;
+                Nodo actual = _inicio;
+
+                while (actual.Siguiente != null)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int temp = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temp;
+                        huboIntercambio = true;
+                    }
+                    actual = actual.Siguiente;
+                }
+            }
+            while (huboIntercambio);
+        }
+
+        //metodo de ordenamiento por seleccion 
+        public void OrdenamientoSeleccion()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+
+            for (Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
+            {
+                Nodo menor = actual;
+                for (Nodo siguiente = actual.Siguiente; siguiente != null; siguiente = siguiente.Siguiente)
+                {
+                    if (siguiente.Dato < menor.Dato)
+                    {
+                        menor = siguiente;
+                    }
+                }
+                if (menor != actual)
+                {
+                    int tem = actual.Dato;
+                    actual.Dato = menor.Dato;
+                    menor.Dato = tem;
+                }
+            }
+        }
+
+        //metodo de ordenamiento por insercion 
+        public void OrdenamientoInsercion()
+        {
+            if (_inicio == null || _inicio.Siguiente == null)
+                return;
+            Nodo ordenada = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+                if (ordenada == null || actual.Dato <= ordenada.Dato)
+                {
+                    actual.Siguiente = ordenada;
+                    ordenada = actual;
+                }
+                else
+                {
+                    Nodo temp = ordenada;
+                    while (temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                    {
+                        temp = temp.Siguiente;
+                    }
+                    actual.Siguiente = temp.Siguiente;
+                    temp.Siguiente = actual;
+                }
+                actual = siguiente;
+            }
+            _inicio = ordenada;
+
+            Nodo ultimo = _inicio;
+            while (ultimo != null && ultimo.Siguiente != null)
+            {
+                ultimo = ultimo.Siguiente;
+            }
+            _fin = ultimo;
+        }
     }
     }
+    
 
